@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10111d">
+<title>夜を生きる 非公式Wiki</title>
+<style>
+body {
+  background: #10111d;
+  color: #eeeaf8;
+  font: 16px/1.8 system-ui;
+  margin: 0;
+}
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+header {
+  text-align: center;
+  padding: 45px 0;
+  background: radial-gradient(ellipse,#30254c,transparent 70%);
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: .15em;
+  margin: 0;
+}
+small,a {
+  color: #c0a8f5;
+}
+button,input,select {
+  font: inherit;
+  color: inherit;
+  background: #202035;
+  border: 1px solid #49405e;
+  border-radius: 10px;
+  padding: 10px;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 15px 0;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+button.active {
+  background: #594477;
+}
+article {
+  background: #1b1c30;
+  border: 1px solid #333049;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 12px 0;
+}
+h2,h3 {
+  margin: 0 0 8px;
+}
+p {
+  margin: 8px 0;
+}
+footer {
+  font-size: 13px;
+  color: #aaa5bc;
+  margin: 30px 0;
+}
+progress {
+  width: 100%;
+  accent-color: #a58bdc;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <small>☾ UNOFFICIAL DATABASE</small>
+    <h1>夜を生きる</h1>
+    <p>作品情報・人物・世界観</p>
+    <small>原作：八折伏木</small>
+  </header>
+
+  <article>
+    <label>
+      読了話数
+      <select id="progress"></select>
+    </label>
+    <progress id="bar" max="17"></progress>
+    <small>
+      読了話数より先の情報は非表示になります。
+    </small>
+  </article>
+
+  <input id="q"
+    placeholder="人物・用語・エピソードを検索">
+
+  <nav id="nav"></nav>
+  <section id="content"></section>
+
+  <footer>
+    非公式ファンサイト・初版（本文整理途中）
+    <br>
+    原作の著作権は作者に帰属します。
+    <br>
+    <a href="https://ncode.syosetu.com/n1004kb/">
+      原作を読む
+    </a>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
