@@ -2,118 +2,1073 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10111d">
-<title>夜を生きる 非公式Wiki</title>
+<title>夜を生きる | 非公式Wiki</title>
+
 <style>
+:root {
+  --bg: #10111d;
+  --panel: #1b1c30;
+  --border: #39344e;
+  --accent: #b49ae8;
+  --text: #eeeaf8;
+  --muted: #aaa4bf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #10111d;
-  color: #eeeaf8;
-  font: 16px/1.8 system-ui;
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.8 system-ui, sans-serif;
 }
+
 main {
-  max-width: 800px;
+  max-width: 850px;
   margin: auto;
-  padding: 20px;
+  padding: 16px;
 }
+
 header {
   text-align: center;
-  padding: 45px 0;
-  background: radial-gradient(ellipse,#30254c,transparent 70%);
+  padding: 48px 10px 35px;
+  background: radial-gradient(
+    ellipse, #35264e, transparent 70%
+  );
 }
+
+.moon {
+  font-size: 42px;
+  color: var(--accent);
+}
+
 h1 {
-  font-size: 36px;
+  font-size: 34px;
   letter-spacing: .15em;
-  margin: 0;
+  margin: 4px 0;
 }
-small,a {
-  color: #c0a8f5;
-}
-button,input,select {
-  font: inherit;
-  color: inherit;
-  background: #202035;
-  border: 1px solid #49405e;
-  border-radius: 10px;
-  padding: 10px;
-}
-input {
-  box-sizing: border-box;
-  width: 100%;
-  margin: 15px 0;
-}
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-button.active {
-  background: #594477;
-}
-article {
-  background: #1b1c30;
-  border: 1px solid #333049;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 12px 0;
-}
-h2,h3 {
+
+h2, h3 {
   margin: 0 0 8px;
 }
+
 p {
   margin: 8px 0;
 }
-footer {
-  font-size: 13px;
-  color: #aaa5bc;
-  margin: 30px 0;
+
+small, .muted {
+  color: var(--muted);
 }
+
+a {
+  color: var(--accent);
+}
+
+.panel, article {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+button, input, select {
+  font: inherit;
+  color: var(--text);
+  background: #24243b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.active {
+  background: #574374;
+  border-color: var(--accent);
+}
+
+input {
+  width: 100%;
+  margin: 10px 0;
+}
+
+select {
+  max-width: 100%;
+}
+
 progress {
   width: 100%;
-  accent-color: #a58bdc;
+  height: 8px;
+  accent-color: var(--accent);
 }
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 12px 0;
+}
+
+nav button {
+  font-size: 13px;
+  padding: 12px 4px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  background: #302743;
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+  padding: 12px 4px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.stat small {
+  font-size: 11px;
+}
+
+.chapter {
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: 24px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.relation-map {
+  background: #141524;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.relation-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.node {
+  cursor: pointer;
+}
+
+.node rect {
+  fill: #29243e;
+  stroke: #a58bdc;
+  stroke-width: 1.5;
+}
+
+.node.selected rect,
+.node:hover rect {
+  fill: #594477;
+}
+
+.node text {
+  fill: #eeeaf8;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.edge {
+  stroke: #8e79b7;
+  stroke-width: 1.4;
+}
+
+.edge-label {
+  font-size: 10px;
+  text-anchor: middle;
+  fill: #c0a8f5;
+  paint-order: stroke;
+  stroke: #141524;
+  stroke-width: 5px;
+}
+
+.relation-detail {
+  background: #24243b;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 12px;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 30px 0;
+}
+
 </style>
 </head>
+
 <body>
 <main>
-  <header>
-    <small>☾ UNOFFICIAL DATABASE</small>
-    <h1>夜を生きる</h1>
-    <p>作品情報・人物・世界観</p>
-    <small>原作：八折伏木</small>
-  </header>
 
-  <article>
-    <label>
-      読了話数
-      <select id="progress"></select>
-    </label>
-    <progress id="bar" max="17"></progress>
-    <small>
-      読了話数より先の情報は非表示になります。
-    </small>
-  </article>
+<header>
+  <div class="moon">☾</div>
+  <small>UNOFFICIAL DATABASE</small>
+  <h1>夜を生きる</h1>
+  <p>作品情報・人物・異能力データベース</p>
+  <small>原作：八折伏木</small>
+</header>
 
-  <input id="q"
-    placeholder="人物・用語・エピソードを検索">
+<div class="stats">
+  <div class="stat">
+    <strong id="episodeCount">17</strong>
+    <small>収録エピソード</small>
+  </div>
+  <div class="stat">
+    <strong id="peopleCount">0</strong>
+    <small>表示人物数</small>
+  </div>
+  <div class="stat">
+    <strong id="readCount">0</strong>
+    <small>読了話数</small>
+  </div>
+</div>
 
-  <nav id="nav"></nav>
-  <section id="content"></section>
+<div class="panel">
+  <h3>読書進捗</h3>
 
-  <footer>
-    非公式ファンサイト・初版（本文整理途中）
-    <br>
-    原作の著作権は作者に帰属します。
-    <br>
-    <a href="https://ncode.syosetu.com/n1004kb/">
-      原作を読む
-    </a>
-  </footer>
+  <select id="progress"></select>
+
+  <button id="allRead">
+    全話表示
+  </button>
+
+  <progress id="bar" max="17" value="0"></progress>
+
+  <small>
+    読了話数より先のネタバレを非表示にします。
+    設定は自動保存されます。
+  </small>
+</div>
+
+<input id="search"
+  type="search"
+  placeholder="人物・能力・用語・各話を検索">
+
+<nav id="nav"></nav>
+
+<section id="content"></section>
+
+<footer>
+  夜を生きる 非公式Wiki
+  <br>
+  原作の著作権は作者に帰属します。
+  <br>
+  本サイトは非公式ファンサイトです。
+  <br>
+  <a href="https://ncode.syosetu.com/n1004kb/">
+    小説家になろう・原作ページ
+  </a>
+</footer>
+
 </main>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+
+// ======================
+// エピソードデータ
+// ======================
+
+const titles = [
+  '日常から',
+  'きっかけ',
+  '見つけた理由',
+  '特別授業',
+  '組手の次は座学',
+  'いよいよ始まる……前に。',
+  '入団、そして初依頼へ',
+  '見回り活動①',
+  '見回り活動②',
+  'Request:No.687604',
+  '不気味な音と不思議な夢',
+  '異音の正体',
+  '遭遇',
+  '決戦の舞台',
+  '閉幕',
+  '初日',
+  '前兆'
+];
+
+const summaries = {
+  1: '幽夜は奇妙な夢から目覚め、仲間とポラリスでの日常を過ごす。教育期間の終了を前に、今後の進路について考える。',
+  2: '幽夜とラブカは帰路で子供の叫びを聞き、亜人族の子供が連れ去られる場面に遭遇する。',
+  3: '',
+  4: '',
+  5: '',
+  6: '',
+  7: '',
+  8: '',
+  9: '',
+  10: '',
+  11: '',
+  12: '',
+  13: '',
+  14: '',
+  15: '',
+  16: '',
+  17: ''
+};
+
+function chapter(ep) {
+  if (ep <= 9) return '夜警団入団編';
+  if (ep === 10) return '幕間①';
+  if (ep <= 15) return '＊＊騒動編';
+  return '幕間② 水族館編';
+}
+
+// ======================
+// 登場人物データ
+// ======================
+
+const people = [
+  {
+    id: 'yu',
+    name: 'ユウ',
+    full: '幽夜',
+    ep: 1,
+    age: '14歳',
+    group: 'ポラリス',
+    ability: '未整理',
+    body: 'ポラリスで教育を受けている。',
+    x: 180,
+    y: 150
+  },
+  {
+    id: 'labuka',
+    name: 'ラブカ',
+    full: '透鮫 愛渦',
+    ep: 1,
+    age: '15歳',
+    group: 'ポラリス',
+    ability: '未整理',
+    body: 'ユウとレインの友人。',
+    x: 65,
+    y: 275
+  },
+  {
+    id: 'rain',
+    name: 'レイン',
+    full: '霊場 照陰',
+    ep: 1,
+    age: '15歳',
+    group: 'ポラリス',
+    ability: '未整理',
+    body: 'ポラリスで働く進路を考えている。',
+    x: 295,
+    y: 275
+  },
+  {
+    id: 'teacher',
+    name: '先生',
+    full: '先生',
+    ep: 1,
+    age: '不明',
+    group: 'ポラリス',
+    ability: '未整理',
+    body: '三人の担任。',
+    x: 180,
+    y: 45
+  }
+];
+
+// ======================
+// 人物関係データ
+// ======================
+
+const relations = [
+  {
+    from: 'yu',
+    to: 'labuka',
+    label: '友人',
+    ep: 1
+  },
+  {
+    from: 'yu',
+    to: 'rain',
+    label: '友人',
+    ep: 1
+  },
+  {
+    from: 'labuka',
+    to: 'rain',
+    label: '友人',
+    ep: 1
+  },
+  {
+    from: 'teacher',
+    to: 'yu',
+    label: '指導',
+    ep: 1
+  },
+  {
+    from: 'teacher',
+    to: 'labuka',
+    label: '指導',
+    ep: 1
+  },
+  {
+    from: 'teacher',
+    to: 'rain',
+    label: '指導',
+    ep: 1
+  }
+];
+
+// ======================
+// 世界観・用語データ
+// ======================
+
+const world = [
+  {
+    title: 'ポラリス',
+    ep: 1,
+    body: '特殊な事情を持つ子供を保護し、教育する会社。'
+  },
+  {
+    title: '発現者',
+    ep: 1,
+    body: '身体の一部に特殊な力を宿す人々。'
+  },
+  {
+    title: '発現届',
+    ep: 1,
+    body: '発現能力に関する届出。'
+  },
+  {
+    title: '発現能力使用許可証',
+    ep: 1,
+    body: '発現能力の使用に関する許可証。'
+  },
+  {
+    title: '亜人族',
+    ep: 2,
+    body: '一般にはあまり見かけない種族。'
+  }
+];
+
+// ======================
+// 能力データ
+// ======================
+
+const abilities = [
+  {
+    title: '発現能力',
+    ep: 1,
+    body: '発現者が持つ特殊な能力。個別の能力情報は整理中。'
+  }
+];
+
+// ======================
+// 伏線・考察データ
+// ======================
+
+const mysteries = [
+  {
+    title: '幽夜の夢',
+    ep: 1,
+    body: '冒頭に登場する火災の光景。その意味や背景は精査中。',
+    status: '考察・確認中'
+  }
+];
+
+// ======================
+// 基本設定
+// ======================
+
+const $ = id => document.getElementById(id);
+
+const progress = $('progress');
+const search = $('search');
+const content = $('content');
+
+let tab = 'ホーム';
+
+const tabs = [
+  'ホーム',
+  '各話',
+  '人物',
+  '相関図',
+  '能力',
+  '世界観',
+  '伏線・考察',
+  '時系列',
+  '原作情報'
+];
+
+for (let i = 0; i <= titles.length; i++) {
+  progress.add(
+    new Option(
+      i === 0 ? '未読' : `第${i}話まで読了`,
+      i
+    )
+  );
+}
+
+try {
+  progress.value =
+    localStorage.getItem('yoru-progress') || '0';
+} catch {}
+
+if (!progress.value) {
+  progress.value = '0';
+}
+
+function element(tag, text, cls) {
+  const e = document.createElement(tag);
+
+  if (text !== undefined) {
+    e.textContent = text;
+  }
+
+  if (cls) e.className = cls;
+
+  return e;
+}
+
+function source(ep) {
+  const a = element('a', `原作第${ep}話を読む`);
+
+  a.href =
+    `https://ncode.syosetu.com/n1004kb/${ep}/`;
+
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+
+  return a;
+}
+
+function matches(...values) {
+  const keyword =
+    search.value.trim().toLowerCase();
+
+  return values.join(' ')
+    .toLowerCase()
+    .includes(keyword);
+}
+
+function card(title, body, ep, tag) {
+  const a = element('article');
+
+  if (tag) {
+    a.append(element('span', tag, 'tag'));
+  }
+
+  a.append(
+    element('h3', title),
+    element('p', body)
+  );
+
+  if (ep) a.append(source(ep));
+
+  return a;
+}
+
+function empty(message) {
+  content.append(
+    element('div', message, 'empty')
+  );
+}
+
+// ======================
+// ホーム
+// ======================
+
+function renderHome() {
+  content.append(
+    card(
+      '夜を生きる 非公式Wiki',
+      '各話のあらすじ、人物、能力、世界観、関係性などを確認できる作品データベースです。'
+    )
+  );
+
+  const latest = Number(progress.value);
+
+  if (latest > 0) {
+    content.append(
+      card(
+        `第${latest}話 ${titles[latest-1]}`,
+        summaries[latest] ||
+          'あらすじは整理中です。',
+        latest,
+        '読了エピソード'
+      )
+    );
+  }
+
+  content.append(
+    card(
+      'ネタバレ防止について',
+      '読書進捗を変更すると、その話までに判明した情報が表示されます。'
+    )
+  );
+
+  content.append(
+    card(
+      'データ更新状況',
+      '全17話の目次を登録済み。本文要約・人物・能力・関係性は順次整理しています。'
+    )
+  );
+}
+
+// ======================
+// 各話・時系列
+// ======================
+
+function renderEpisodes(timeline = false) {
+  const n = Number(progress.value);
+  let lastChapter = '';
+
+  titles.forEach((title, index) => {
+    const ep = index + 1;
+
+    if (ep > n) return;
+
+    if (!matches(
+      title,
+      summaries[ep],
+      chapter(ep),
+      `第${ep}話`
+    )) return;
+
+    const ch = chapter(ep);
+
+    if (lastChapter !== ch) {
+      content.append(
+        element('h3', ch, 'chapter')
+      );
+      lastChapter = ch;
+    }
+
+    content.append(
+      card(
+        `第${ep}話 ${title}`,
+        summaries[ep] ||
+          'あらすじは未登録です。',
+        ep,
+        timeline ? '物語の進行順' :
+          summaries[ep] ? 'あらすじ' : '整理中'
+      )
+    );
+  });
+}
+
+// ======================
+// 人物図鑑
+// ======================
+
+function personDetail(person) {
+  const a = element('article');
+
+  a.append(
+    element('span', '登場人物', 'tag'),
+    element('h2', person.name),
+    element('small', person.full),
+    element('p', `年齢：${person.age}`),
+    element('p', `所属：${person.group}`),
+    element('p', `能力：${person.ability}`),
+    element('p', person.body),
+    source(person.ep)
+  );
+
+  return a;
+}
+
+function renderPeople() {
+  const n = Number(progress.value);
+
+  people.filter(person =>
+    person.ep <= n &&
+    matches(
+      person.name,
+      person.full,
+      person.body,
+      person.group,
+      person.ability
+    )
+  ).forEach(person => {
+    content.append(personDetail(person));
+  });
+}
+
+// ======================
+// 人物相関図
+// ======================
+
+function renderRelations() {
+  const n = Number(progress.value);
+
+  const visible = people.filter(
+    person => person.ep <= n
+  );
+
+  if (!visible.length) return;
+
+  const edges = relations.filter(r =>
+    r.ep <= n &&
+    visible.some(p => p.id === r.from) &&
+    visible.some(p => p.id === r.to)
+  );
+
+  const panel =
+    element('div', undefined, 'relation-map');
+
+  const detail =
+    element('div',
+      '人物をタップすると詳細が表示されます。',
+      'relation-detail'
+    );
+
+  const ns = 'http://www.w3.org/2000/svg';
+
+  function svgElement(tag, attrs, text) {
+    const e = document.createElementNS(ns, tag);
+
+    Object.entries(attrs).forEach(([k,v]) => {
+      e.setAttribute(k,v);
+    });
+
+    if (text !== undefined) {
+      e.textContent = text;
+    }
+
+    return e;
+  }
+
+  const width = Math.max(
+    360,
+    ...visible.map(p => p.x + 60)
+  );
+
+  const height = Math.max(
+    330,
+    ...visible.map(p => p.y + 50)
+  );
+
+  const svg = svgElement('svg', {
+    viewBox: `0 0 ${width} ${height}`,
+    role: 'group',
+    'aria-label': '人物相関図'
+  });
+
+  edges.forEach(r => {
+    const a = visible.find(p => p.id === r.from);
+    const b = visible.find(p => p.id === r.to);
+
+    svg.append(
+      svgElement('line', {
+        x1: a.x,
+        y1: a.y,
+        x2: b.x,
+        y2: b.y,
+        class: 'edge'
+      })
+    );
+
+    svg.append(
+      svgElement('text', {
+        x: (a.x+b.x)/2,
+        y: (a.y+b.y)/2-5,
+        class: 'edge-label'
+      }, r.label)
+    );
+  });
+
+  visible.forEach(person => {
+    const g = svgElement('g', {
+      class: 'node',
+      role: 'button',
+      tabindex: '0',
+      'aria-label': person.name
+    });
+
+    g.append(
+      svgElement('rect', {
+        x: person.x-48,
+        y: person.y-24,
+        width: 96,
+        height: 48,
+        rx: 10
+      }),
+      svgElement('text', {
+        x: person.x,
+        y: person.y-2,
+        'font-size': 13,
+        'font-weight': 'bold'
+      }, person.name),
+      svgElement('text', {
+        x: person.x,
+        y: person.y+15,
+        'font-size': 10
+      }, person.full)
+    );
+
+    if (!matches(
+      person.name,
+      person.full,
+      person.body
+    )) {
+      g.setAttribute('opacity', '0.3');
+    }
+
+    function selectPerson() {
+      svg.querySelectorAll('.node')
+        .forEach(node =>
+          node.classList.remove('selected')
+        );
+
+      g.classList.add('selected');
+
+      detail.replaceChildren(
+        element('h3', person.name),
+        element('small', person.full),
+        element('p', `年齢：${person.age}`),
+        element('p', `所属：${person.group}`),
+        element('p', `能力：${person.ability}`),
+        element('p', person.body),
+        element('h3', '関係性')
+      );
+
+      edges.filter(r =>
+        r.from === person.id ||
+        r.to === person.id
+      ).forEach(r => {
+        const other = visible.find(p =>
+          p.id === (
+            r.from === person.id ?
+              r.to : r.from
+          )
+        );
+
+        detail.append(
+          element('p',
+            `${other.name}：${r.label}`
+          )
+        );
+      });
+
+      detail.append(source(person.ep));
+    }
+
+    g.addEventListener('click', selectPerson);
+
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPerson();
+      }
+    });
+
+    svg.append(g);
+  });
+
+  panel.append(svg, detail);
+  content.append(panel);
+}
+
+// ======================
+// 用語・能力・考察
+// ======================
+
+function renderList(items, label) {
+  const n = Number(progress.value);
+
+  items.filter(item =>
+    item.ep <= n &&
+    matches(item.title, item.body)
+  ).forEach(item => {
+    content.append(
+      card(
+        item.title,
+        item.body,
+        item.ep,
+        item.status || label
+      )
+    );
+  });
+}
+
+// ======================
+// 検索
+// ======================
+
+function renderSearch() {
+  renderEpisodes();
+  renderPeople();
+  renderList(abilities, '能力');
+  renderList(world, '世界観');
+  renderList(mysteries, '伏線・考察');
+}
+
+// ======================
+// 原作情報
+// ======================
+
+function renderInfo() {
+  const a = card(
+    '夜を生きる',
+    '作者：八折伏木'
+  );
+
+  const link = element(
+    'a',
+    '小説家になろうで原作を読む'
+  );
+
+  link.href =
+    'https://ncode.syosetu.com/n1004kb/';
+
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+
+  a.append(link);
+  content.append(a);
+}
+
+// ======================
+// メイン表示処理
+// ======================
+
+function render() {
+  const n = Number(progress.value);
+
+  $('episodeCount').textContent =
+    titles.length;
+
+  $('peopleCount').textContent =
+    people.filter(p => p.ep <= n).length;
+
+  $('readCount').textContent = n;
+
+  $('bar').max = titles.length;
+  $('bar').value = n;
+
+  $('nav').replaceChildren(
+    ...tabs.map(name => {
+      const b = element('button', name);
+
+      if (name === tab) {
+        b.className = 'active';
+      }
+
+      b.onclick = () => {
+        tab = name;
+        render();
+      };
+
+      return b;
+    })
+  );
+
+  content.replaceChildren();
+
+  switch (tab) {
+    case 'ホーム':
+      if (search.value.trim()) {
+        renderSearch();
+      } else {
+        renderHome();
+      }
+      break;
+
+    case '各話':
+      renderEpisodes();
+      break;
+
+    case '人物':
+      renderPeople();
+      break;
+
+    case '相関図':
+      renderRelations();
+      break;
+
+    case '能力':
+      renderList(abilities, '能力');
+      break;
+
+    case '世界観':
+      renderList(world, '世界観');
+      break;
+
+    case '伏線・考察':
+      renderList(mysteries, '伏線・考察');
+      break;
+
+    case '時系列':
+      renderEpisodes(true);
+      break;
+
+    case '原作情報':
+      renderInfo();
+      break;
+  }
+
+  if (!content.children.length) {
+    empty(
+      '表示できる情報がありません。読了話数や検索条件を確認してください。'
+    );
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      'yoru-progress',
+      progress.value
+    );
+  } catch {}
+
+  render();
+}
+
+progress.onchange = saveProgress;
+
+$('allRead').onclick = () => {
+  progress.value = String(titles.length);
+  saveProgress();
+};
+
+search.oninput = render;
+
+render();
+
+</script>
 </body>
 </html>
